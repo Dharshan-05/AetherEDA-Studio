@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AetherEDA Studio - Advanced Exploratory Data Analysis Platform</title>
+  
+  <!-- Premium Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Custom Glassmorphic Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- High-Performance Global CDNs -->
+  <!-- PapaParse for high-speed local CSV parsing -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <!-- Chart.js for premium interactive visualizations -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body class="aether-dark">
+
+  <!-- Header Branding Dashboard Area -->
+  <header class="dashboard-header no-print">
+    <div class="logo-area">
+      <img src="assets/images/logo.svg" alt="AetherEDA Logo" class="brand-logo-img">
+    </div>
+    
+    <div class="header-action-group">
+      <!-- Active dataset pill status -->
+      <span id="header-dataset-tag" class="dataset-status-tag hidden-view"></span>
+      <button id="theme-toggle-btn" class="btn btn-secondary btn-theme-toggle">☀️ Mode</button>
+    </div>
+  </header>
+
+  <!-- Sidebar/Navbar Tab Controller -->
+  <nav class="dashboard-nav no-print">
+    <div class="nav-container">
+      <button class="nav-btn active" data-tab="tab-upload">📤 Load Data</button>
+      <button class="nav-btn nav-disabled" data-tab="tab-inspector" disabled>📋 Table Inspector</button>
+      <button class="nav-btn nav-disabled" data-tab="tab-refiner" disabled>🔧 Data Refiner</button>
+      <button class="nav-btn nav-disabled" data-tab="tab-profiler" disabled>🔢 Stat Profiler</button>
+      <button class="nav-btn nav-disabled" data-tab="tab-visualiser" disabled>📊 Visual Explorer</button>
+      <button class="nav-btn nav-disabled" data-tab="tab-heatmap" disabled>🌡️ Correlation Matrix</button>
+      <button class="nav-btn nav-disabled" data-tab="tab-influence" disabled>⚡ Target Influence</button>
+      <button class="nav-btn nav-disabled" data-tab="tab-modeler" disabled>🔮 ML Modeler</button>
+      <button class="nav-btn nav-disabled" data-tab="tab-report" disabled>📝 Executive Report</button>
+    </div>
+  </nav>
+
+  <!-- Main View Panel Layout -->
+  <main class="dashboard-main">
+    
+    <!-- View 1: Data Upload & Presets -->
+    <section id="tab-upload" class="dashboard-tab-panel">
+      <div class="welcome-hero-panel">
+        <h1>Exploratory Data Analysis (EDA) Studio</h1>
+        <p class="text-muted">Analyze your datasets locally to instantly uncover hidden patterns, descriptive metrics, statistical correlations, and key predictive factors.</p>
+      </div>
+
+      <div class="upload-grid-layout">
+        <!-- Interactive Drag & Drop Area -->
+        <div id="drag-drop-zone" class="drag-drop-panel glass-panel">
+          <div class="drag-drop-content">
+            <span class="upload-icon">📤</span>
+            <p class="drag-drop-title">Drag & drop your CSV file here</p>
+            <p class="drag-drop-subtitle">or click to browse local files</p>
+          </div>
+          <input type="file" id="csv-file-input" accept=".csv" class="hidden-file-input" style="display: none;">
+        </div>
+
+        <!-- Preloaded Educational Presets -->
+        <div class="presets-panel glass-panel">
+          <h3>Try Classical Presets</h3>
+          <p class="text-muted text-xs mb-4">No CSV on hand? Click any pre-loaded classic dataset below to experience the complete analytical power of AetherEDA immediately.</p>
+          
+          <div class="presets-row">
+            <div class="preset-dataset-card" data-preset="titanic.csv">
+              <div class="preset-icon">🚢</div>
+              <div class="preset-details">
+                <h4>Titanic Passenger Survival</h4>
+                <p>Mixed data, missing fields, binary classification target.</p>
+              </div>
+            </div>
+            
+            <div class="preset-dataset-card" data-preset="wine_quality.csv">
+              <div class="preset-icon">🍷</div>
+              <div class="preset-details">
+                <h4>Wine Quality Dataset</h4>
+                <p>Chemical metrics, continuous parameters, regression or classification.</p>
+              </div>
+            </div>
+
+            <div class="preset-dataset-card" data-preset="iris.csv">
+              <div class="preset-icon">🌸</div>
+              <div class="preset-details">
+                <h4>Iris Flower Morphometrics</h4>
+                <p>Continuous numeric, perfect linear correlations, 3-class target.</p>
+              </div>
+            </div>
+
+            <div class="preset-dataset-card" data-preset="california_housing.csv">
+              <div class="preset-icon">🏠</div>
+              <div class="preset-details">
+                <h4>California Housing</h4>
+                <p>Continuous parameters, spatial markers, regression target.</p>
+              </div>
+            </div>
+
+            <div class="preset-dataset-card" data-preset="ecommerce_behavior.csv">
+              <div class="preset-icon">🛒</div>
+              <div class="preset-details">
+                <h4>E-commerce Behavior</h4>
+                <p>Rich customer segments, spending metrics, categorical target.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- View 2: Table Inspector Grid -->
+    <section id="tab-inspector" class="dashboard-tab-panel hidden-view">
+      <div class="section-intro mb-4">
+        <h2>Paginated Data Table Inspector</h2>
+        <p class="text-muted text-sm">Sort columns on-click, filter rows, and **double-click any cell to edit data in real time** (which triggers reactive stats updates!).</p>
+      </div>
+      <div id="table-component-wrapper"></div>
+    </section>
+
+    <!-- View 3: Descriptive Stat Profiler -->
+    <section id="tab-profiler" class="dashboard-tab-panel hidden-view">
+      <div class="section-intro mb-4" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div>
+          <h2>Variable Descriptive Profiler</h2>
+          <p class="text-muted text-sm">Extracts descriptive central tendencies, standard deviation dispersion, skewness moments, and unique categories distributions.</p>
+        </div>
+        <div>
+          <select id="profiler-var-select" class="select-field select-header-var"></select>
+        </div>
+      </div>
+      <div id="profiler-display-area"></div>
+    </section>
+
+    <!-- View 4: Visual Explorer (Chart.js) -->
+    <section id="tab-visualiser" class="dashboard-tab-panel hidden-view">
+      <div class="section-intro mb-4">
+        <h2>Interactive Visualisation Studio</h2>
+        <p class="text-muted text-sm">Create distribution density histograms, horizontal bar listings, or multidimensional scatter plots with color/size mapping variables.</p>
+      </div>
+      <div id="chart-component-wrapper"></div>
+    </section>
+
+    <!-- View 5: Correlation Matrix Heatmap -->
+    <section id="tab-heatmap" class="dashboard-tab-panel hidden-view">
+      <div id="heatmap-component-wrapper"></div>
+    </section>
+
+    <!-- View 6: Key Predictors & Target Influence -->
+    <section id="tab-influence" class="dashboard-tab-panel hidden-view">
+      <div id="target-component-wrapper"></div>
+    </section>
+
+    <!-- View 7: Data Refiner Component -->
+    <section id="tab-refiner" class="dashboard-tab-panel hidden-view">
+      <div id="refiner-component-wrapper"></div>
+    </section>
+
+    <!-- View 8: ML Modeler Component -->
+    <section id="tab-modeler" class="dashboard-tab-panel hidden-view">
+      <div id="modeler-component-wrapper"></div>
+    </section>
+
+    <!-- View 9: Executive Structured Report & PDF Export -->
+    <section id="tab-report" class="dashboard-tab-panel hidden-view">
+      <div id="report-component-wrapper"></div>
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="dashboard-footer no-print">
+    <p>© 2026 AetherEDA Studio • Engineered for Professional Exploratory Analysis • All calculations execute securely client-side.</p>
+  </footer>
+
+  <!-- App Bootstrap Entry Module -->
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "aether-eda-studio",
+  "version": "1.0.0",
+  "description": "Production-grade client-side Exploratory Data Analysis (EDA) Platform",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/runner.js"
+  },
+  "keywords": [
+    "eda",
+    "data-science",
+    "statistics",
+    "visualization",
+    "correlation",
+    "anova",
+    "chi-square",
+    "report-generator"
+  ],
+  "author": "Antigravity Data Scientist",
+  "license": "MIT",
+  "dependencies": {
+    "puppeteer": "^25.0.4"
+  }
+}

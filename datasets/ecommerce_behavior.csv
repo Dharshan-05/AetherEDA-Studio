@@ -1,0 +1,51 @@
+CustomerId,Gender,Age,AnnualIncome,SpendingScore,PurchaseFrequency,ProductCategory,Segment,Churned
+1001,Female,30,55000,78,12,Electronics,Loyal,No
+1002,Male,22,35000,45,4,Clothing,Occasional,Yes
+1003,Female,45,95000,88,24,Home & Kitchen,VIP,No
+1004,Male,34,60000,50,8,Books,Occasional,No
+1005,Male,55,120000,30,6,Electronics,Occasional,Yes
+1006,Female,28,48000,65,10,Clothing,Loyal,No
+1007,Female,42,85000,92,20,Home & Kitchen,VIP,No
+1008,Male,19,25000,60,5,Books,Occasional,No
+1009,Male,50,110000,25,4,Electronics,Occasional,Yes
+1010,Female,36,75000,82,15,Home & Kitchen,Loyal,No
+1011,Female,24,38000,55,8,Clothing,Occasional,No
+1012,Male,29,52000,40,6,Books,Occasional,No
+1013,Female,33,65000,70,11,Electronics,Loyal,No
+1014,Male,48,105000,85,18,Home & Kitchen,VIP,No
+1015,Female,52,115000,35,7,Electronics,Occasional,Yes
+1016,Male,31,58000,48,7,Clothing,Occasional,No
+1017,Female,44,90000,90,22,Home & Kitchen,VIP,No
+1018,Male,26,42000,58,9,Books,Occasional,No
+1019,Female,38,80000,80,14,Electronics,Loyal,No
+1020,Male,40,82000,75,13,Clothing,Loyal,No
+1021,Female,21,28000,62,6,Books,Occasional,No
+1022,Male,54,125000,28,5,Electronics,Occasional,Yes
+1023,Female,27,45000,68,10,Home & Kitchen,Loyal,No
+1024,Female,35,70000,72,12,Clothing,Loyal,No
+1025,Male,43,88000,86,19,Home & Kitchen,VIP,No
+1026,Male,49,100000,32,6,Electronics,Occasional,Yes
+1027,Female,23,32000,50,5,Books,Occasional,No
+1028,Female,37,78000,84,16,Home & Kitchen,Loyal,No
+1029,Male,30,54000,46,7,Clothing,Occasional,No
+1030,Female,41,83000,91,21,Home & Kitchen,VIP,No
+1031,Male,25,39000,52,8,Books,Occasional,No
+1032,Female,47,98000,87,23,Electronics,VIP,No
+1033,Male,32,62000,54,9,Clothing,Occasional,No
+1034,Female,51,112000,34,5,Electronics,Occasional,Yes
+1035,Male,28,49000,42,6,Books,Occasional,No
+1036,Female,39,81000,81,15,Home & Kitchen,Loyal,No
+1037,Female,46,96000,89,22,Electronics,VIP,No
+1038,Male,20,27000,59,4,Clothing,Occasional,No
+1039,Male,53,118000,29,5,Electronics,Occasional,Yes
+1040,Female,34,67000,74,12,Home & Kitchen,Loyal,No
+1041,Female,29,50000,64,9,Books,Occasional,No
+1042,Male,36,74000,71,11,Electronics,Loyal,No
+1043,Female,48,102000,83,17,Home & Kitchen,VIP,No
+1044,Male,24,36000,44,5,Clothing,Occasional,Yes
+1045,Female,32,63000,67,10,Books,Loyal,No
+1046,Male,45,92000,36,7,Electronics,Occasional,Yes
+1047,Female,26,41000,60,9,Home & Kitchen,Occasional,No
+1048,Female,38,77000,79,13,Clothing,Loyal,No
+1049,Male,42,86000,88,20,Home & Kitchen,VIP,No
+1050,Male,50,108000,31,6,Electronics,Occasional,Yes
